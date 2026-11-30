@@ -372,3 +372,28 @@ a { color: inherit; text-decoration: none; }
   column-gap: 0.9em;
   row-gap: 2px;
 }
+
+/* ---------- Justified rows (design section) ---------- */
+/* Each tile grows in proportion to its image's aspect ratio (--ar),
+   so all images in a row share one height. Rows stack on phones. */
+
+.rows { display: grid; gap: 36px; }
+
+.row {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.row .tile {
+  flex: var(--ar, 1) 1 0;
+  min-width: 0;
+}
+
+.row .tile-meta { gap: 12px; }
+.row .tile-title { min-width: 0; }
+
+@media (max-width: 760px) {
+  .row { flex-direction: column; gap: 36px; }
+  .row .tile { flex: none; width: 100%; }
+}
