@@ -294,30 +294,57 @@ a { color: inherit; text-decoration: none; }
   background: var(--bg);
 }
 
-/* ---------- Matted tiles: show each piece whole ---------- */
+/* ---------- Collage grid: each piece at its own shape ---------- */
 
-:root { --mat: #e9e5dc; }
+.grid {
+  display: block;
+  columns: 3 320px;
+  column-gap: 24px;
+}
 
-@media (prefers-color-scheme: dark) {
-  :root { --mat: #22211e; }
+.grid .tile {
+  break-inside: avoid;
+  margin-bottom: 36px;
 }
 
 .tile-media {
-  display: grid;
-  place-items: center;
-  padding: 9%;
-  background: var(--mat);
+  aspect-ratio: auto;
+  background: none;
 }
 
 .tile-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+  height: auto;
+  object-fit: initial;
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .tile-media .coming-soon {
-  width: 100%;
-  height: 100%;
-  background: transparent;
+  aspect-ratio: 1 / 1;
 }
+
+/* ---------- Work page sections ---------- */
+
+.work-section { padding-bottom: 32px; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 20px;
+  margin-bottom: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.section-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.1;
+}
+
+.section-head span { color: var(--muted); font-size: 15px; }
+
+.work-section .grid { padding-bottom: 0; }

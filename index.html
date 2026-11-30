@@ -20,10 +20,15 @@
     </nav>
   </header>
 
-  <!-- The work grid IS the home page: no welcome screen.
-       To add a project: copy one <a class="tile"> block, change the link,
-       image, title, and type. Order here = order on the page. -->
-  <main class="wrap grid">
+  <!-- The work IS the home page: no welcome screen.
+       Each <section> is one group of work with its own collage.
+       To add a piece: copy one <a class="tile"> block, change the link,
+       image, title, and type. Tiles fill each column top to bottom. -->
+  <main class="wrap">
+
+  <section class="work-section" id="design">
+    <div class="section-head"><h2>Visual Communication Design</h2><span>Typography, posters, layout</span></div>
+    <div class="grid">
 
     <a class="tile" href="projects/garamond.html">
       <div class="tile-media"><img src="images/garamond/cover.jpg" alt="Garamond poster: engraved portrait ringed by the alphabet, with the name set vertically in gold on navy"></div>
@@ -51,6 +56,54 @@
       <div class="tile-media"><div class="coming-soon">In progress</div></div>
       <div class="tile-meta"><span class="tile-title">Coming soon</span><span class="tile-type">Two versions</span></div>
     </div>
+
+    </div>
+  </section>
+
+  <section class="work-section" id="color">
+    <div class="section-head"><h2>Color, Light &amp; Perception</h2><span>Color theory lab studies</span></div>
+    <div class="grid">
+
+    <a class="tile" href="projects/artichoke.html">
+      <div class="tile-media"><img src="images/artichoke/01.jpg" alt="Artichoke color study: half printed photograph, half painted to match"></div>
+      <div class="tile-meta"><span class="tile-title">Artichoke Color Study</span><span class="tile-type">Color Matching</span></div>
+    </a>
+
+    <a class="tile" href="images/color-chips/01.jpg">
+      <div class="tile-media"><img src="images/color-chips/01.jpg" alt="Six five-by-five grids of painted color chips in grays, blues, pastels, darks, muted tones, and brights, each hiding a number five through value contrast"></div>
+      <div class="tile-meta"><span class="tile-title">Value &amp; Hue Grids</span><span class="tile-type">Color Chip Study</span></div>
+    </a>
+
+    <a class="tile" href="images/manatee/01.jpg">
+      <div class="tile-media"><img src="images/manatee/01.jpg" alt="Faceted painting of a manatee in cool grays and violets, lit by warm orange and yellow rays from the surface"></div>
+      <div class="tile-meta"><span class="tile-title">Manatee</span><span class="tile-type">Warm &amp; Cool Light</span></div>
+    </a>
+
+    <a class="tile" href="images/dragonfly/01.jpg">
+      <div class="tile-media"><img src="images/dragonfly/01.jpg" alt="Symmetrical pattern of dragonflies, crescents, and leaves in blues, greens, pinks, and oranges on a peach ground"></div>
+      <div class="tile-meta"><span class="tile-title">Dragonfly</span><span class="tile-type">Pattern &amp; Color Harmony</span></div>
+    </a>
+
+    </div>
+  </section>
+
+  <!-- Paintings link straight to the full-size image. -->
+  <section class="work-section" id="paintings">
+    <div class="section-head"><h2>Paintings</h2><span>Personal work</span></div>
+    <div class="grid">
+
+    <a class="tile" href="images/paintings/sea-arch.jpg">
+      <div class="tile-media"><img src="images/paintings/sea-arch.jpg" alt="Watercolor seascape with a rock arch, scattered rocks in bright blue surf, and a sandy shore"></div>
+      <div class="tile-meta"><span class="tile-title">Sea Arch</span><span class="tile-type">Watercolor</span></div>
+    </a>
+
+    <a class="tile" href="images/paintings/pont-du-gard.jpg">
+      <div class="tile-media"><img src="images/paintings/pont-du-gard.jpg" alt="Watercolor and ink painting of the Pont du Gard aqueduct under a soft blue sky, with green fields in the foreground"></div>
+      <div class="tile-meta"><span class="tile-title">Pont du Gard</span><span class="tile-type">Watercolor &amp; Ink</span></div>
+    </a>
+
+    </div>
+  </section>
 
   </main>
 
