@@ -101,7 +101,7 @@ a { color: inherit; text-decoration: none; }
 .tile-media {
   overflow: hidden;
   background: var(--line);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
 }
 
 .tile-media img {
@@ -249,4 +249,47 @@ a { color: inherit; text-decoration: none; }
   color: var(--muted);
   font-size: 14px;
   border-top: 1px solid var(--line);
+}
+
+/* ---------- Galleries (project pages) ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 24px;
+}
+
+.gallery-3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+
+.gallery figure { margin: 0; }
+
+.gallery img {
+  width: 100%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.set-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin: 32px 0 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.set-title h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.set-title span { color: var(--muted); }
+.set-title + p { margin: 0 0 20px; max-width: 60ch; color: var(--muted); font-size: 15px; }
+
+.coming-soon {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 28px;
+  border: 1px dashed var(--line);
+  background: var(--bg);
 }
