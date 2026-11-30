@@ -139,7 +139,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .about-photo {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: auto;
   object-fit: cover;
   width: 100%;
   background: var(--line);
