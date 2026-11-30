@@ -3,27 +3,30 @@
    Edit the tokens in :root to change the whole look.
    ========================================================= */
 
+/* Palette: #352F44 plum · #5C5470 dusk · #B9B4C7 lavender · #FAF0E6 linen
+   Light mode: linen page, plum text. Dark mode: plum page, linen text. */
 :root {
-  --bg: #f6f4ef;
-  --text: #1a1a1a;
-  --muted: #6b6862;
-  --line: #d9d5cc;
-  --accent: #d1462f;
-
+  --bg: #FAF0E6;      /* linen: page background */
+  --text: #352F44;    /* plum: main text */
+  --muted: #5C5470;   /* dusk: secondary text, labels */
+  --line: #B9B4C7;    /* lavender: borders, dividers, image outlines */
+  --accent: #5C5470;  /* dusk: link hover */
   --font-sans: "aktiv-grotesk", "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "aktiv-grotesk", "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif; /* display font: headings */
 
   --gutter: clamp(16px, 4vw, 48px);
   --max: 1400px;
+
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141413;
-    --text: #ecebe6;
-    --muted: #9a978f;
-    --line: #2e2d2a;
-    --accent: #f06a52;
+    --bg: #1E1A26;      /* deep plum: page background */
+    --text: #FAF0E6;    /* linen: main text */
+    --muted: #B9B4C7;   /* lavender: secondary text, labels */
+    --line: #5C5470;    /* dusk: borders, dividers, image outlines */
+    --accent: #B9B4C7;  /* lavender: link hover */
   }
 }
 
