@@ -293,3 +293,31 @@ a { color: inherit; text-decoration: none; }
   border: 1px dashed var(--line);
   background: var(--bg);
 }
+
+/* ---------- Matted tiles: show each piece whole ---------- */
+
+:root { --mat: #e9e5dc; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --mat: #22211e; }
+}
+
+.tile-media {
+  display: grid;
+  place-items: center;
+  padding: 9%;
+  background: var(--mat);
+}
+
+.tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+}
+
+.tile-media .coming-soon {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
