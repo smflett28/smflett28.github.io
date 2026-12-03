@@ -1,0 +1,62 @@
+﻿/* ---------- Holographic tiles ----------
+   On hover, a tile's image lifts, glows, and a shine sweeps across it.
+   Applied to .tile-media (the image box), so the title and type
+   underneath stay put and the collage layout doesn't change.
+   Change --holo to recolor the shine and glow. */
+
+.tile {
+  --holo: 185, 180, 199; /* lavender #B9B4C7, as red, green, blue */
+}
+
+.tile-media {
+  position: relative;
+  border-radius: 12px;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* The shine: a big diagonal gradient that slides across on hover.
+   overflow: hidden on .tile-media (in style.css) keeps it inside the image. */
+.tile-media::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(0deg, transparent, transparent 30%, rgba(var(--holo), 0.3));
+  transform: rotate(-45deg);
+  transition: all 0.5s ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tile:hover .tile-media,
+.tile:focus-visible .tile-media {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(var(--holo), 0.5);
+}
+
+.tile:hover .tile-media::before,
+.tile:focus-visible .tile-media::before {
+  opacity: 1;
+  transform: rotate(-45deg) translateY(100%);
+}
+
+/* Round the image's own corners too, so its thin outline follows the curve */
+.tile-media img { border-radius: inherit; }
+
+/* The whole box lifts now, so the image no longer zooms inside it */
+.tile:hover .tile-media img { transform: none; }
+
+/* No motion for people who turn it off; keep just the glow */
+@media (prefers-reduced-motion: reduce) {
+  .tile-media,
+  .tile-media::before { transition: none; }
+
+  .tile:hover .tile-media,
+  .tile:focus-visible .tile-media { transform: none; }
+
+  .tile:hover .tile-media::before,
+  .tile:focus-visible .tile-media::before { opacity: 0; }
+}

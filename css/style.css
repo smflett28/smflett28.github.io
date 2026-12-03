@@ -146,6 +146,7 @@ a { color: inherit; text-decoration: none; }
   object-fit: cover;
   width: 100%;
   background: var(--line);
+  border-radius: 12px; /* matches the homepage tiles (cards.css) */
 }
 
 .about h1,
@@ -442,3 +443,107 @@ a { color: inherit; text-decoration: none; }
 
 /* No divider above Previous / Next on project pages */
 .project-nav { border-top: none; }
+
+/* ---------- Typewriter ----------
+   Types each word letter by letter, pauses, then deletes it.
+   Keyframes are generated for: designer, programmer, human.
+   To change the words, the keyframes need regenerating. */
+.typewriter {
+  --caret: currentcolor;
+}
+
+.typewriter::before {
+  content: "";
+  animation: typing 12.3s step-end infinite;
+}
+
+.typewriter::after {
+  content: "";
+  margin-left: 1px;
+  border-right: 2px solid var(--caret);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes typing {
+  0% { content: ""; }
+  1.2195% { content: "d"; }
+  2.439% { content: "de"; }
+  3.6585% { content: "des"; }
+  4.878% { content: "desi"; }
+  6.0976% { content: "desig"; }
+  7.3171% { content: "design"; }
+  8.5366% { content: "designe"; }
+  9.7561% { content: "designer"; }
+  20.7317% { content: "designe"; }
+  21.9512% { content: "design"; }
+  23.1707% { content: "desig"; }
+  24.3902% { content: "desi"; }
+  25.6098% { content: "des"; }
+  26.8293% { content: "de"; }
+  28.0488% { content: "d"; }
+  29.2683% { content: ""; }
+  35.3659% { content: "p"; }
+  36.5854% { content: "pr"; }
+  37.8049% { content: "pro"; }
+  39.0244% { content: "prog"; }
+  40.2439% { content: "progr"; }
+  41.4634% { content: "progra"; }
+  42.6829% { content: "program"; }
+  43.9024% { content: "programm"; }
+  45.122% { content: "programme"; }
+  46.3415% { content: "programmer"; }
+  57.3171% { content: "programme"; }
+  58.5366% { content: "programm"; }
+  59.7561% { content: "program"; }
+  60.9756% { content: "progra"; }
+  62.1951% { content: "progr"; }
+  63.4146% { content: "prog"; }
+  64.6341% { content: "pro"; }
+  65.8537% { content: "pr"; }
+  67.0732% { content: "p"; }
+  68.2927% { content: ""; }
+  74.3902% { content: "h"; }
+  75.6098% { content: "hu"; }
+  76.8293% { content: "hum"; }
+  78.0488% { content: "huma"; }
+  79.2683% { content: "human"; }
+  90.2439% { content: "huma"; }
+  91.4634% { content: "hum"; }
+  92.6829% { content: "hu"; }
+  93.9024% { content: "h"; }
+  95.122% { content: ""; }
+  100% { content: ""; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Swap the typing effect for slower word changes. */
+  .typewriter::after {
+    animation: none;
+  }
+
+  @keyframes sequence-popup {
+    0%, 100% { content: "designer"; }
+    33.3333% { content: "programmer"; }
+    66.6667% { content: "human"; }
+  }
+
+  .typewriter::before {
+    content: "designer";
+    animation: sequence-popup 12s step-end infinite;
+  }
+}
