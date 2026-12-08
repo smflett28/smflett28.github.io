@@ -1,8 +1,8 @@
 ﻿/* ---------- Holographic tiles ----------
-   On hover, a tile's image lifts, glows, and a shine sweeps across it.
+   On hover, a tile's image lifts and a shine sweeps across it.
    Applied to .tile-media (the image box), so the title and type
    underneath stay put and the collage layout doesn't change.
-   Change --holo to recolor the shine and glow. */
+   Change --holo to recolor the shine. */
 
 .tile {
   --holo: 185, 180, 199; /* lavender #B9B4C7, as red, green, blue */
@@ -11,7 +11,7 @@
 .tile-media {
   position: relative;
   border-radius: 12px;
-  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  transition: transform 0.5s ease;
 }
 
 /* The shine: a big diagonal gradient that slides across on hover.
@@ -34,7 +34,6 @@
 .tile:hover .tile-media,
 .tile:focus-visible .tile-media {
   transform: scale(1.03);
-  box-shadow: 0 0 20px rgba(var(--holo), 0.5);
 }
 
 .tile:hover .tile-media::before,
@@ -49,7 +48,7 @@
 /* The whole box lifts now, so the image no longer zooms inside it */
 .tile:hover .tile-media img { transform: none; }
 
-/* No motion for people who turn it off; keep just the glow */
+/* No motion for people who turn it off */
 @media (prefers-reduced-motion: reduce) {
   .tile-media,
   .tile-media::before { transition: none; }
