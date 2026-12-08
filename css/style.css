@@ -537,3 +537,21 @@ a { color: inherit; text-decoration: none; }
     animation: sequence-popup 12s step-end infinite;
   }
 }
+/* ---------- Fade in on scroll ----------
+   Works with js/reveal.js, which marks items .is-visible as they scroll
+   into view. Keep this list matching REVEAL in reveal.js.
+   Without JavaScript nothing is hidden (.reveal-on is never added). */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on :is(.section-head, .tile, .project-head, .set-title, .set-title + p,
+                 .gallery figure, .about-photo, .about-text > *) {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .reveal-on :is(.section-head, .tile, .project-head, .set-title, .set-title + p,
+                 .gallery figure, .about-photo, .about-text > *).is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
